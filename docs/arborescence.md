@@ -34,6 +34,7 @@ Debutant-Nv2/
 | [.env.test](../.env.test) | Les variables de `test` | Recette |
 | [.gitignore](../.gitignore) | Ce que Git ne suit pas | Recette, puis complété |
 | [.editorconfig](../.editorconfig) | Le format des fichiers pour les éditeurs | Recette |
+| [.symfony.local.yaml](../.symfony.local.yaml) | Les réglages du serveur local du Symfony CLI | Recette |
 | [phpunit.dist.xml](../phpunit.dist.xml) | La configuration de PHPUnit | Recette |
 
 Les fichiers `.env.local`, `.env.local.php` et `.env.*.local` sont personnels : ils sont ignorés par Git et absents de l'image, mais visibles du conteneur lancé (voir [docker.md](docker.md)). Le projet n'en a pas besoin, mais `.env.local` permet d'essayer une autre précision, comme le montre [la fiche sur la configuration](formations/04-configuration.md). `.DS_Store` est un fichier technique de macOS, lui aussi ignoré.
@@ -63,6 +64,7 @@ Voir [la fiche sur la configuration](formations/04-configuration.md) et, pour le
 | [services.yaml](../config/services.yaml) | Le paramètre `app.conversion.units` et la déclaration des classes de `src/` comme services | Recette, puis complété |
 | [preload.php](../config/preload.php) | Une optimisation de `prod`, inutilisée ici | Recette |
 | [reference.php](../config/reference.php) | La description des options, à ne pas modifier | Généré |
+| [schema.json](../config/schema.json) | La même description pour les éditeurs : elle active l'autocomplétion des fichiers YAML | Généré |
 | [packages/cache.yaml](../config/packages/cache.yaml) | Le cache applicatif, sans réglage actif | Recette |
 | [packages/framework.yaml](../config/packages/framework.yaml) | Le secret, la session et le mode test | Recette |
 | [packages/routing.yaml](../config/packages/routing.yaml) | Les réglages du routeur | Recette |
