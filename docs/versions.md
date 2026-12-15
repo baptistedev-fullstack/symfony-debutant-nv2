@@ -2,14 +2,14 @@
 
 Les versions de ce niveau. [tests/Docs/DocsConsistencyTest.php](../tests/Docs/DocsConsistencyTest.php) compare ce document à [composer.lock](../composer.lock), [composer.json](../composer.json) et au [Dockerfile](../Dockerfile) : le test échoue si une version ne correspond plus.
 
-Pour lire une contrainte comme `8.1.*`, voir [la fiche sur Composer](https://github.com/baptistedev-fullstack/symfony-debutant-nv1/blob/main/docs/formations/02-composer-et-flex.md).
+Pour lire une contrainte comme `8.2.*`, voir [la fiche sur Composer](https://github.com/baptistedev-fullstack/symfony-debutant-nv1/blob/main/docs/formations/02-composer-et-flex.md).
 
 ## Socle
 
 | Élément | Version | Rôle |
 |---|---|---|
 | PHP | 8.5.12 | Le langage. Version de l'image Docker. `composer.json` exige `>=8.5.12` : la 8.5.11 a des failles activement exploitées |
-| Symfony | `8.1.*` | Le framework. Tous les paquets Symfony sont limités à cette branche |
+| Symfony | `8.2.*` | Le framework. Tous les paquets Symfony sont limités à cette branche |
 | FrankenPHP | 1.13.5 | Le serveur web et PHP, voir [docker.md](docker.md) |
 
 L'image Docker `dunglas/frankenphp:1.13.5-php8.5.12-trixie` repose sur Debian 13, dite `trixie`, et embarque Caddy 2.11.9.
@@ -24,14 +24,14 @@ Ce niveau n'ajoute aucun paquet à ceux de Debutant-Nv1 : services, conteneur et
 
 | Paquet | Version | Rôle |
 |---|---|---|
-| `symfony/asset` | v8.1.12 | La fonction `asset()`, qui donne l'URL de la feuille de style |
-| `symfony/console` | v8.1.12 | Les commandes `bin/console` |
-| `symfony/dotenv` | v8.1.6 | La lecture des fichiers `.env` |
+| `symfony/asset` | v8.2.0 | La fonction `asset()`, qui donne l'URL de la feuille de style |
+| `symfony/console` | v8.2.1 | Les commandes `bin/console` |
+| `symfony/dotenv` | v8.2.1 | La lecture des fichiers `.env` |
 | `symfony/flex` | v2.12.0 | Le plugin Composer qui applique les recettes |
-| `symfony/framework-bundle` | v8.1.12 | Le cœur de Symfony : Kernel, contrôleurs, configuration |
-| `symfony/runtime` | v8.1.12 | Le démarrage de l'application depuis `public/index.php` |
-| `symfony/twig-bundle` | v8.1.9 | L'intégration de Twig |
-| `symfony/yaml` | v8.1.13 | La lecture des fichiers YAML et `lint:yaml` |
+| `symfony/framework-bundle` | v8.2.1 | Le cœur de Symfony : Kernel, contrôleurs, configuration |
+| `symfony/runtime` | v8.2.1 | Le démarrage de l'application depuis `public/index.php` |
+| `symfony/twig-bundle` | v8.2.1 | L'intégration de Twig |
+| `symfony/yaml` | v8.2.1 | La lecture des fichiers YAML et `lint:yaml` |
 
 `composer.json` exige aussi deux extensions de PHP, `ext-ctype` et `ext-iconv`, présentes dans l'image Docker.
 
@@ -39,9 +39,9 @@ Ce niveau n'ajoute aucun paquet à ceux de Debutant-Nv1 : services, conteneur et
 
 | Paquet | Version | Rôle |
 |---|---|---|
-| `phpunit/phpunit` | 13.4.6 | Le lancement des tests |
-| `symfony/browser-kit` | v8.1.13 | Le navigateur simulé des tests fonctionnels |
-| `symfony/css-selector` | v8.1.10 | Les sélecteurs CSS dans les assertions |
+| `phpunit/phpunit` | 13.5.2 | Le lancement des tests |
+| `symfony/browser-kit` | v8.2.1 | Le navigateur simulé des tests fonctionnels |
+| `symfony/css-selector` | v8.2.1 | Les sélecteurs CSS dans les assertions |
 | `symfony/maker-bundle` | 1.68.0 | Les commandes `make:*` qui génèrent du code |
 
 ## Dépendances indirectes
@@ -57,4 +57,16 @@ La première commande liste les paquets directs et leur version installée, la s
 
 ## Durée de vie
 
-Le parcours reste sur Symfony 8.1. La commande `php bin/console about` indique sa fin de maintenance, en janvier 2027 : ce n'est pas une version à support long.
+Le parcours suit la version stable du moment, aujourd'hui Symfony 8.2. La commande `php bin/console about` indique sa fin de maintenance, en juillet 2027 : ce n'est pas une version à support long. Ce projet passera donc à la 8.3, prévue en mai 2027, puis à la 8.4 LTS, prévue en novembre 2027.
+
+### De la 8.1 à la 8.2
+
+Ce projet a été créé avec Symfony 8.1, puis mis à jour. [La fiche sur Composer](https://github.com/baptistedev-fullstack/symfony-debutant-nv1/blob/main/docs/formations/02-composer-et-flex.md#mettre-à-jour-symfony) décrit les commandes. Ce que la mise à jour a changé ici :
+
+| Changement | Pourquoi |
+|---|---|
+| `router:` et `cache:` remplacent `framework.router:` et `framework.cache:` | En 8.2, chaque composant a son propre bundle et sa propre clé. Les anciennes clés marchent encore |
+| `when@prod` a disparu de `routing.yaml` | `strict_requirements` prend maintenant la bonne valeur tout seul selon le mode debug |
+| `session.isolate_attributes: true` | Modifier un objet lu en session sans rappeler `set()` n'a plus d'effet caché |
+| `storage_factory_id` a disparu de `when@test` | La session simulée est devenue la valeur par défaut des tests |
+| `config/schema.json` et l'en-tête `yaml-language-server` | L'autocomplétion de la configuration dans l'éditeur |
