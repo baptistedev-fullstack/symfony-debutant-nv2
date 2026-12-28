@@ -123,6 +123,7 @@ Aucune commande `make:*` ne génère ces services : la [fiche sur les services](
 | Fichier | Rôle | Origine |
 |---|---|---|
 | [bootstrap.php](../tests/bootstrap.php) | Le démarrage des tests | Recette |
+| [TrustedHostsTest.php](../tests/TrustedHostsTest.php) | Un hôte inconnu est refusé, les deux noms locaux sont acceptés | Écrit |
 | [Conversion/LinearConverterTest.php](../tests/Conversion/LinearConverterTest.php) | Les tests unitaires des longueurs et des masses | `make:test`, puis complété |
 | [Conversion/TemperatureConverterTest.php](../tests/Conversion/TemperatureConverterTest.php) | Les tests unitaires des températures | `make:test`, puis complété |
 | [Conversion/UnitConverterTest.php](../tests/Conversion/UnitConverterTest.php) | Les tests unitaires avec doublures | `make:test`, puis complété |
