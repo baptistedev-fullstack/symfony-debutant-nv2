@@ -20,6 +20,8 @@ Les paquets Symfony n'ont pas tous le même numéro de correctif, par exemple `s
 
 Ce niveau n'ajoute aucun paquet à ceux de Debutant-Nv1 : services, conteneur et attributs `#[Autowire]` viennent déjà avec `symfony/framework-bundle`.
 
+**Un paquet du système n'a pas de version figée : `linux-libc-dev`.** Il vient de l'image de base et contient des fichiers du noyau Linux, utiles à la compilation. Des failles y ont été corrigées après la construction de cette image. Le `Dockerfile` installe donc la version la plus récente, celle du jour de la construction. La ligne est à retirer quand une image de base plus récente contient la correction.
+
 ## Paquets de production (`require`)
 
 | Paquet | Version | Rôle |
