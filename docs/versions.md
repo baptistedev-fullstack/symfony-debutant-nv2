@@ -16,7 +16,7 @@ L'image Docker `dunglas/frankenphp:1.14.3-php8.5.14-trixie` repose sur Debian 13
 
 La CI demande PHP `8.5` : elle reçoit la dernière version disponible de cette branche, qui doit rester au moins égale à 8.5.12.
 
-Les paquets Symfony n'ont pas tous le même numéro de correctif, par exemple `symfony/asset` et `symfony/console` ci-dessous. C'est normal : un composant sans changement ne reçoit pas de nouvelle version. La commande `php bin/console about` donne la version du framework.
+Les paquets Symfony n'ont pas tous le même numéro de correctif, par exemple `symfony/runtime` et `symfony/console` ci-dessous. C'est normal : un composant sans changement ne reçoit pas de nouvelle version. La commande `php bin/console about` donne la version du framework.
 
 Ce niveau n'ajoute aucun paquet à ceux de Debutant-Nv1 : services, conteneur et attributs `#[Autowire]` viennent déjà avec `symfony/framework-bundle`.
 
@@ -26,14 +26,14 @@ Ce niveau n'ajoute aucun paquet à ceux de Debutant-Nv1 : services, conteneur et
 
 | Paquet | Version | Rôle |
 |---|---|---|
-| `symfony/asset` | v8.2.2 | La fonction `asset()`, qui donne l'URL de la feuille de style |
-| `symfony/console` | v8.2.2 | Les commandes `bin/console` |
-| `symfony/dotenv` | v8.2.2 | La lecture des fichiers `.env` |
+| `symfony/asset` | v8.2.3 | La fonction `asset()`, qui donne l'URL de la feuille de style |
+| `symfony/console` | v8.2.3 | Les commandes `bin/console` |
+| `symfony/dotenv` | v8.2.3 | La lecture des fichiers `.env` |
 | `symfony/flex` | v2.12.0 | Le plugin Composer qui applique les recettes |
-| `symfony/framework-bundle` | v8.2.2 | Le cœur de Symfony : Kernel, contrôleurs, configuration |
+| `symfony/framework-bundle` | v8.2.3 | Le cœur de Symfony : Kernel, contrôleurs, configuration |
 | `symfony/runtime` | v8.2.1 | Le démarrage de l'application depuis `public/index.php` |
-| `symfony/twig-bundle` | v8.2.1 | L'intégration de Twig |
-| `symfony/yaml` | v8.2.2 | La lecture des fichiers YAML et `lint:yaml` |
+| `symfony/twig-bundle` | v8.2.3 | L'intégration de Twig |
+| `symfony/yaml` | v8.2.3 | La lecture des fichiers YAML et `lint:yaml` |
 
 `composer.json` exige aussi deux extensions de PHP, `ext-ctype` et `ext-iconv`, présentes dans l'image Docker.
 
@@ -41,9 +41,9 @@ Ce niveau n'ajoute aucun paquet à ceux de Debutant-Nv1 : services, conteneur et
 
 | Paquet | Version | Rôle |
 |---|---|---|
-| `phpunit/phpunit` | 13.5.2 | Le lancement des tests |
-| `symfony/browser-kit` | v8.2.2 | Le navigateur simulé des tests fonctionnels |
-| `symfony/css-selector` | v8.2.1 | Les sélecteurs CSS dans les assertions |
+| `phpunit/phpunit` | 13.5.7 | Le lancement des tests |
+| `symfony/browser-kit` | v8.2.3 | Le navigateur simulé des tests fonctionnels |
+| `symfony/css-selector` | v8.2.3 | Les sélecteurs CSS dans les assertions |
 | `symfony/maker-bundle` | 1.68.0 | Les commandes `make:*` qui génèrent du code |
 
 ## Dépendances indirectes
